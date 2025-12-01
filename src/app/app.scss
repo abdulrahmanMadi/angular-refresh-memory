@@ -1,0 +1,11 @@
+/* app.component.scss */
+
+h1 {
+  color: black;
+  font-size: 24px;
+}
+
+h1.active {
+  color: red; /* becomes red when .active is applied */
+  font-weight: bold;
+}
