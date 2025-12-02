@@ -1,11 +1,81 @@
-<!-- app.component.html -->
+<h2>Registration Form Example</h2>
 
-<h1  [style.color]="isActive ? 'green' : 'red'">Hello Angular!</h1>
+<form [formGroup]="myForm" 
+(ngSubmit)="onSubmit()"
+>
 
-<button (click)="isActive = !isActive">
-  Toggle Active Classs
-</button>
+  <!-- Full Name -->
+  <div class="form-control">
+    <label>Full Name</label>
+    <input type="text" formControlName="fullName"> <!-- Make sure it's fullName -->
+
+    @if (myForm.controls['fullName'].invalid && myForm.controls['fullName'].touched) {
+      <small class="error">Name must be at least 3 characters</small>
+    }
+  </div>
+
+  <!-- Email -->
+  <div class="form-control">
+    <label>Email</label>
+    <input type="email" [class.invalid]="myForm.get('email')?.invalid && myForm.get('email')?.touched" formControlName="email">
+
+    @if (myForm.controls['email'].invalid && myForm.controls['email'].touched) {
+      <small class="error">Enter a valid email</small>
+    }
+  </div>
+
+  <!-- Age -->
+  <div class="form-control">
+    <label>Age</label>
+    <input type="number" formControlName="age">
+
+    @if (myForm.controls['age'].invalid && myForm.controls['age'].touched) {
+      <small class="error">Age must be between 16 and 60</small>
+    }
+  </div>
 
 
-<p [style.color]="isActive ? 'green' : 'red'">
-  The heading above is {{ isActive ? 'active' : 'inactive' }}
+      <div class="form-control">
+
+      <label>Password</label>
+      <input type="password" formControlName="password">
+      <!-- @if (passwordGroup.controls['password'].invalid && passwordGroup.controls['password'].touched) {
+        <small class="error">Password must be at least 6 characters</small>
+      } -->
+   
+  </div>
+
+
+      <!-- @if (
+        passwordGroup.controls['confirmPassword'].touched &&
+        passwordGroup.controls['confirmPassword'].value !== passwordGroup.controls['password'].value
+      ) {
+        <small class="error">Passwords do not match</small>
+      } -->
+
+
+
+  <!-- Terms -->
+  <div class="form-control">
+    <label>
+      <input type="checkbox" formControlName="terms">
+      I agree to the terms
+    </label>
+
+    @if (myForm.controls['terms'].invalid && myForm.controls['terms'].touched) {
+      <small class="error">You must accept the terms</small>
+    }
+  </div>
+
+  <!-- Buttons -->
+  <button type="submit" [disabled]="myForm.invalid">Submit</button>
+  <button type="button" 
+  (click)="resetForm()"
+  >Reset</button>
+
+</form>
+
+<hr>
+
+<h3>Form Value (Debug)</h3>
+<pre>{{ myForm.value | json }}</pre>
