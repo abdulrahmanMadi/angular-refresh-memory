@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -10,26 +10,21 @@ import { CommonModule } from '@angular/common';
     ReactiveFormsModule
   ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+  changeDetection:ChangeDetectionStrategy.OnPush
 })
 export class App {
-[x: string]: any;
+  counter=0;
+Changedetectorref=inject(ChangeDetectorRef);
 
-  fb=inject(FormBuilder);
-  myForm=this.fb.group({
-    fullName:['',[Validators.required,Validators.minLength(3)]],
-    email:['',[Validators.required,Validators.email]],
-    age:['',[Validators.required,Validators.min(18)]],
-    terms:[false,Validators.requiredTrue],
-    password:['',[Validators.required,Validators.minLength(6)]],
+  constructor(){
+ setInterval(() => {
+    this.counter++;
+    console.log(this.counter);
+    this.Changedetectorref.detectChanges();
+  }, 1000);
+  }
+ 
 
-    
-  });
-   resetForm(){
-    this.myForm.reset();
-  }
-  onSubmit(){
-    console.log(this.myForm.value); 
-  }
 }
 
